@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAVINDO | Minggu 9: PLC dan Control Logic Dasar</title>
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #ff6d00;
+      --light: #e3f2fd;
+      --dark: #01579b;
+      --danger: #d32f2f;
+      --success: #2e7d32;
+      --text: #212121;
+      --bg: #f5f9ff;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(to right, var(--primary), var(--dark));
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin: 25px 0 15px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin: 20px 0 12px;
+      color: var(--dark);
+    }
+    p, ul, ol {
+      margin-bottom: 16px;
+    }
+    ul, ol {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .highlight {
+      background-color: #fff8e1;
+      padding: 16px;
+      border-left: 4px solid var(--secondary);
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .pillar {
+      display: flex;
+      gap: 16px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .pillar-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      border-top: 4px solid;
+    }
+    .head { border-color: #2196f3; }
+    .hand { border-color: #4caf50; }
+    .heart { border-color: #f44336; }
+    .habit { border-color: #9c27b0; }
+    .pillar-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    pre {
+      background: #263238;
+      color: #eeeeee;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+    .story {
+      background: #f9f9f9;
+      border-left: 4px solid var(--danger);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .story h4 {
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+    .regulation-box {
+      background: #f3e5f5;
+      border-left: 4px solid #9c27b0;
+      padding: 16px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .regulation-box h4 {
+      color: #6a1b9a;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 RAVINDO MARITIME LEARNING SYSTEM</h1>
+      <p>Semester 2: Sistem Kelistrikan Kapal & Kontrol Automasi<br>Universitas Hang Tuah (UHT)</p>
+      <h2 style="color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">🎛️ MINGGU 9: PLC DAN CONTROL LOGIC DASAR</h2>
+      <p><em>"Bagaimana Mesin Bisa 'Berlogika' Seperti Otak Manusia?"</em></p>
+    </header>
+
+    <main style="padding: 25px;">
+      <section>
+        <h2>1️⃣ IDENTITAS MODUL</h2>
+        <p><strong>Sesuai Referensi:</strong><br>
+        • Pirireis University – SMME314: “Control logic and automation”<br>
+        • Scribd Auto-2: “PLC in marine applications”</p>
+        <p><strong>Semester/Level:</strong> Semester 2 – Sistem Kelistrikan Kapal & Kontrol Automasi<br>
+        <strong>Minggu:</strong> 9 dari 16<br>
+        <strong>Judul Modul:</strong> PLC dan Control Logic Dasar<br>
+        <strong>Judul Sederhana:</strong> "Otak Digital Kapal"<br>
+        <strong>Durasi Belajar Mandiri:</strong> 10 jam<br>
+        <strong>Durasi Kelas:</strong> 3 jam (latihan ladder diagram)</p>
+
+        <p><strong>Fokus Minggu Ini:</strong><br>
+        Kamu akan belajar **PLC (Programmable Logic Controller)** — otak digital yang menggantikan ribuan relay kabel di kapal modern.</p>
+
+        <p><strong>Prasyarat:</strong><br>
+        - Sudah paham sistem monitoring & alarm (Minggu 8)<br>
+        - Pernah lihat panel kontrol di simulator</p>
+
+        <p><strong>Yang Akan Kamu Pelajari:</strong><br>
+        - Apa itu PLC dan fungsinya di kapal<br>
+        - Dasar logika: AND, OR, NOT<br>
+        - Membaca & membuat ladder diagram sederhana<br>
+        - Simulasi kontrol pompa bilge otomatis</p>
+      </section>
+
+      <section class="regulation-box">
+        <h4>📜 DASAR TEKNIS (Scribd Auto-2 & Pirireis)</h4>
+        <p><strong>PLC di Kapal Digunakan Untuk:</strong><br>
+        • Kontrol pompa bilge<br>
+        • Sistem pendingin mesin<br>
+        • Sequencing start/stop generator<br>
+        • Interlock safety system</p>
+        <p><strong>Keunggulan PLC vs Relay Konvensional:</strong><br>
+        • Lebih kecil<br>
+        • Bisa diprogram ulang<br>
+        • Mudah troubleshooting<br>
+        • Tahan getaran & garam laut</p>
+      </section>
+
+      <section>
+        <h2>2️⃣ TUJUAN PEMBELAJARAN</h2>
+        <p>Setelah minggu ini, kamu <strong>HARUS BISA:</strong></p>
+
+        <h3>A. Pengetahuan (Kamu TAHU):</h3>
+        <ol>
+          <li>Menjelaskan fungsi PLC sebagai pengganti relay elektromekanis</li>
+          <li>Memahami 3 logika dasar: **AND**, **OR**, **NOT**</li>
+          <li>Menjelaskan bagian utama PLC: input, CPU, output</li>
+        </ol>
+
+        <h3>B. Keterampilan (Kamu BISA):</h3>
+        <ol>
+          <li>Membaca ladder diagram sederhana (2–3 rung)</li>
+          <li>Membuat logika kontrol pompa bilge otomatis</li>
+          <li>Simulasi PLC menggunakan software (misal: LOGO! Soft)</li>
+        </ol>
+
+        <h3>C. Sikap (Kamu PEDULI):</h3>
+        <ol>
+          <li>Tidak takut teknologi digital</li>
+          <li>Rapi dalam membuat diagram logika</li>
+          <li>Selalu backup program PLC sebelum ubah</li>
+        </ol>
+
+        <h3>D. Kebiasaan (Kamu RUTIN):</h3>
+        <ol>
+          <li>Simpan file program PLC dengan nama jelas</li>
+          <li>Dokumentasikan setiap perubahan logika</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3️⃣ THE 4 PILLARS OF LEARNING (HELD)</h2>
+        <div class="pillar">
+          <div class="pillar-card head">
+            <h4>🧠 HEAD (35%) - Kamu Harus PAHAM</h4>
+            <p><strong>Apa Itu PLC?</strong></p>
+            <pre>PLC = Otak digital kapal
+- Menerima input (sensor, tombol)
+- Memproses logika (program)
+- Mengirim output (nyalakan pompa, matikan lampu)
+
+Logika Dasar:
+• AND: Semua kondisi harus TRUE
+• OR: Salah satu TRUE sudah cukup
+• NOT: Kebalikan (TRUE → FALSE)</pre>
+          </div>
+
+          <div class="pillar-card hand">
+            <h4>🔧 HAND (30%) - Kamu Harus BISA</h4>
+            <p><strong>Ladder Diagram Pompa Bilge:</strong></p>
+            <pre>|----[Float Switch HIGH]----(Pompa ON)----|
+|                                           |
+|----[Tombol STOP]----|                     |
+                      |----(Pompa OFF)------|
+
+Artinya:
+- Jika air tinggi → pompa nyala
+- Jika tekan STOP → pompa mati</pre>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-card heart">
+            <h4>❤️ HEART (20%) - Kamu Harus PEDULI</h4>
+            <p><strong>Sikap Profesional:</strong></p>
+            <pre>• PLC bukan kotak ajaib — itu alat bantu
+• Program yang buruk = bahaya nyata
+• Backup itu wajib, bukan pilihan
+• Dokumentasi = warisan untuk engineer berikutnya</pre>
+          </div>
+
+          <div class="pillar-card habit">
+            <h4>🔁 HABIT (15%) - Kamu Harus RUTIN</h4>
+            <p><strong>Rutinitas PLC:</strong></p>
+            <pre>☐ Sebelum ubah program: backup dulu
+☐ Setelah ubah: uji di simulasi
+☐ Simpan file dengan format:
+   NAMA_KAPAL_TGL_PROGRAM
+☐ Laporkan jika PLC error</pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4️⃣ MATERI INTI: PLC = OTAK DIGITAL KAPAL</h2>
+        <p>Dulu, untuk mengontrol pompa bilge, butuh **puluhan relay, kabel, dan timer**. Sekarang, cukup **satu kotak kecil** bernama **PLC**.</p>
+
+        <div class="highlight">
+          <p><strong>Bagian Utama PLC:</strong><br>
+          1. **Input**: Terima sinyal dari sensor/tombol<br>
+          2. **CPU**: Jalankan program logika<br>
+          3. **Output**: Kirim perintah ke pompa/lampu/motor</p>
+        </div>
+
+        <h3>Analogi Sederhana: Otak Manusia</h3>
+        <p>Ketika tanganmu menyentuh api:<br>
+        - Mata & kulit (input) → kirim sinyal ke otak<br>
+        - Otak (CPU) → proses: "Bahaya! Tarik tangan!"<br>
+        - Saraf (output) → perintahkan otot tarik tangan<br>
+        PLC bekerja **persis seperti ini** — tapi untuk mesin!</p>
+
+        <div class="story">
+          <h4>❤️ Cerita Nyata: Pompa Bilge Otomatis Selamatkan Kapal</h4>
+          <p><strong>Kejadian:</strong><br>
+          Kapal cargo bocor kecil di malam hari. Air masuk lambat. Sensor level air aktif → kirim sinyal ke PLC → PLC nyalakan pompa bilge otomatis.<br>
+          Pagi hari, engineer kaget: air sudah dikuras, kapal aman.</p>
+          <p><strong>Pelajaran:</strong><br>
+          <strong>PLC bekerja 24/7 — bahkan saat manusia tidur.</strong><br>
+          Tanpa logika otomatis, kapal bisa tenggelam pelan-pelan.</p>
+        </div>
+
+        <h3>Latihan di Kelas:</h3>
+        <p>Kamu akan:<br>
+        - Gunakan software LOGO! Soft atau simulator PLC<br>
+        - Buat ladder diagram untuk kontrol lampu darurat<br>
+        - Simulasi pompa bilge otomatis<br>
+        - Uji logika dengan skenario gangguan</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RAVINDO MARITIME LEARNING SYSTEM | Universitas Hang Tuah (UHT)</p>
+      <p>⚓ Logika yang Benar = Kapal yang Aman! 🔥</p>
+    </footer>
+  </div>
+</body>
+</html>
+
